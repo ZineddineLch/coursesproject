@@ -1,0 +1,178 @@
+on va utiliser le model en cascade pour concevoir notre projet étape par étape
+
+Les phases du projet
+Analyse des besoins
+Étude du marché
+Identification des besoins des élèves et des enseignants
+Cahier des charges
+Conception
+Diagrammes UML
+Architecture du système
+Conception de la base de données
+Développement
+Réalisation des fonctionnalités de la plateforme
+Tests
+Tests unitaires
+Tests d'intégration
+Validation du système
+Déploiement
+Mise en production de la plateforme
+
+1.1 Besoins non fonctionnels
+1. Performance
+Le système doit répondre aux requêtes des utilisateurs en moins de 3 secondes dans des conditions normales d'utilisation.
+La plateforme doit pouvoir supporter plusieurs utilisateurs connectés simultanément.
+2. Disponibilité
+La plateforme doit être accessible 24h/24 et 7j/7.
+Les interruptions de service doivent être minimisées.
+3. Sécurité
+Les mots de passe doivent être stockés de manière sécurisée (hachage).
+Les données personnelles des élèves et des enseignants doivent être protégées.
+Les communications entre les utilisateurs et la plateforme doivent être sécurisées.
+4. Fiabilité
+Le système doit garantir l'intégrité des données.
+Les informations relatives aux cours, aux utilisateurs et aux paiements ne doivent pas être perdues.
+5. Ergonomie et facilité d'utilisation
+L'interface doit être simple, intuitive et facile à utiliser.
+Les utilisateurs doivent pouvoir accéder rapidement aux fonctionnalités principales.
+6. Compatibilité
+La plateforme doit être accessible depuis les navigateurs web modernes.
+Elle doit être utilisable sur ordinateur, tablette et smartphone.
+7. Évolutivité
+L'architecture doit permettre l'ajout futur de nouvelles fonctionnalités.
+Le système doit pouvoir supporter une augmentation du nombre d'utilisateurs.
+8. Maintenabilité
+Le code doit être structuré et documenté.
+Les mises à jour et corrections doivent pouvoir être réalisées facilement.
+9. Scalabilité
+La plateforme doit pouvoir gérer une croissance progressive du nombre d'élèves, d'enseignants et de cours sans dégradation importante des performances.
+10. Localisation
+La plateforme doit supporter au minimum les langues arabe et française.
+Les contenus doivent être adaptés au contexte éducatif algérien.
+
+
+3.1 Besoins fonctionnels
+A. Gestion des enseignants
+Inscription et validation
+L'enseignant doit pouvoir créer un compte sur la plateforme.
+L'enseignant doit sélectionner les matières qu'il souhaite enseigner.
+L'enseignant doit préciser les niveaux (années d'étude) qu'il souhaite enseigner (par exemple : 1ʳᵉ année Mathématiques, 2ᵉ année Mathématiques, 3ᵉ année Mathématiques et Physique).
+L'enseignant doit déposer un dossier de candidature (diplômes, certificats, justificatifs, etc.).
+L'administrateur doit pouvoir consulter et traiter les dossiers de candidature.
+L'administrateur doit pouvoir approuver ou rejeter une candidature.
+Seuls les enseignants validés peuvent diffuser des cours.
+Planification des séances
+L'enseignant doit pouvoir communiquer ses disponibilités à l'administrateur.
+L'administrateur doit programmer une séance par semaine pour chaque matière et niveau d'étude enseignés, en tenant compte des disponibilités de l'enseignant et des créneaux libres du calendrier.
+L'enseignant doit pouvoir demander l'annulation d'une séance en cas d'empêchement.
+L'administrateur doit pouvoir annuler une séance programmée.
+Une séance annulée ne doit pas être publiée sur la plateforme.
+Gestion des publications
+L'enseignant doit pouvoir publier les annonces de ses séances programmées.
+L'administrateur doit également pouvoir publier les annonces des séances.
+La plateforme doit comporter un espace de publication destiné aux enseignants.
+La plateforme doit comporter un espace de publication destiné à l'administrateur.
+Chaque publication doit contenir :
+la matière ;
+le niveau concerné ;
+la date et l'heure de la séance ;
+le thème ou le contenu du cours (par exemple : Chapitre 2 – Partie 1, Exercices du TD n°2, etc.) ;
+le prix de la séance.
+Gestion des demandes d'inscription
+L'enseignant doit pouvoir consulter les demandes d'inscription des élèves.
+L'enseignant doit pouvoir accepter ou refuser une demande.
+Après validation de la demande et du paiement, l'élève doit être inscrit à la séance.
+Gestion des participants
+L'enseignant doit pouvoir consulter la liste des élèves inscrits à chaque séance.
+L'enseignant doit pouvoir consulter la liste des élèves inscrits pour chaque niveau d'étude qu'il enseigne.
+L'enseignant doit pouvoir consulter la liste de tous les élèves ayant participé à au moins une de ses séances.
+Pour chaque élève, l'enseignant doit pouvoir consulter son nom, son niveau d'étude ainsi que le nombre total de séances auxquelles il a participé.
+Gestion des rediffusions
+Les séances en direct doivent être enregistrées automatiquement.
+Les rediffusions doivent être publiées sur la plateforme.
+Les élèves ayant acheté la séance en direct doivent pouvoir accéder gratuitement à sa rediffusion.
+Les élèves n'ayant pas participé à la séance en direct doivent pouvoir acheter uniquement la rediffusion à un tarif inférieur.
+Gestion des revenus
+L'enseignant doit pouvoir consulter ses revenus.
+Le système doit attribuer automatiquement 70 % des revenus à l'enseignant.
+La plateforme doit conserver automatiquement 30 % des revenus comme commission.
+B. Gestion des élèves
+Inscription et authentification
+L'élève doit pouvoir créer un compte.
+L'élève doit pouvoir se connecter et gérer son profil.
+Recherche
+L'élève doit pouvoir rechercher un enseignant par nom.
+L'élève doit pouvoir rechercher des cours par matière.
+L'élève doit pouvoir rechercher des séances selon la date et l'heure.
+L'élève doit pouvoir consulter les disponibilités des enseignants.
+Consultation des profils enseignants
+L'élève doit pouvoir consulter le profil d'un enseignant.
+L'élève doit pouvoir visualiser les publications des séances programmées.
+Chaque publication doit afficher :
+la matière ;
+le niveau concerné ;
+le thème du cours ;
+la date ;
+l'heure ;
+le prix ;
+une description du contenu.
+Demande d'inscription
+L'élève doit pouvoir envoyer une demande d'inscription à une séance.
+L'élève doit être informé de l'acceptation ou du refus de sa demande.
+Après acceptation, l'élève doit pouvoir effectuer le paiement.
+Paiement
+L'élève doit pouvoir payer une séance en direct.
+L'élève doit pouvoir acheter uniquement la rediffusion d'une séance.
+Le système doit vérifier le paiement avant d'autoriser l'accès.
+Participation
+L'élève doit pouvoir rejoindre une séance en direct.
+L'élève ayant payé doit pouvoir consulter la rediffusion.
+L'élève doit pouvoir consulter son historique de participation.
+Évaluation des séances
+À la fin de chaque séance, l'élève doit pouvoir laisser une remarque ou un commentaire.
+Les remarques doivent être transmises directement à l'administrateur.
+Gamification
+Le système doit compter le nombre de séances suivies par chaque élève.
+Lorsqu'un élève assiste à 10 séances au cours d'un même mois, toutes matières confondues, il doit obtenir une récompense.
+La récompense consiste en une semaine d'accès gratuit aux séances proposées sur la plateforme.
+Le système doit réinitialiser le compteur au début de chaque nouveau mois.
+C. Gestion de l'administration
+Gestion des enseignants
+L'administrateur doit consulter les dossiers des enseignants.
+L'administrateur doit approuver ou rejeter une candidature.
+L'administrateur doit gérer les comptes enseignants.
+Gestion des séances
+L'administrateur doit consulter les disponibilités des enseignants.
+L'administrateur doit programmer une séance hebdomadaire pour chaque matière et niveau d'étude déclarés par un enseignant, en tenant compte des créneaux libres du calendrier.
+L'administrateur doit pouvoir modifier ou annuler une séance lorsqu'un enseignant est indisponible.
+Gestion des publications
+L'administrateur doit pouvoir publier des annonces de cours.
+L'administrateur doit disposer d'un espace de publication dédié.
+L'administrateur doit pouvoir modifier ou supprimer les publications.
+Gestion des tarifs
+L'administrateur doit définir le prix des séances en direct.
+L'administrateur doit définir le prix des rediffusions.
+L'administrateur doit modifier les tarifs à tout moment.
+Gestion financière
+L'administrateur doit consulter toutes les transactions.
+Le système doit répartir automatiquement les revenus (70 % pour l'enseignant et 30 % pour la plateforme).
+Statistiques
+
+L'administrateur doit pouvoir consulter :
+
+les enseignants les plus actifs ;
+les enseignants ayant assuré le plus grand nombre de séances ;
+les élèves ayant assisté au plus grand nombre de séances ;
+les matières attirant le plus d'élèves ;
+le nombre total de séances organisées ;
+le nombre d'inscriptions par séance ;
+les revenus générés par la plateforme ;
+les revenus générés par chaque enseignant.
+Gestion des retours
+L'administrateur doit consulter toutes les remarques envoyées par les élèves après chaque séance.
+L'administrateur doit analyser ces retours afin d'améliorer la qualité des cours.
+
+Cette version est cohérente : l'enseignant déclare les matières et les niveaux qu'il enseigne, l'administrateur planifie une séance hebdomadaire par matière et niveau, les enseignants et l'administrateur peuvent publier les annonces de cours, et l'enseignant peut consulter les élèves par séance, par niveau ainsi que leur historique de participation.
+
+
+

@@ -1,0 +1,341 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36">
+  <diagram name="Page-1" id="2YBvvXClWsGukQMizWep">
+    <mxGraphModel dx="1585" dy="863" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Sequence Diagram - Teacher Registration\n\nactor \&quot;Teacher\&quot; as Teacher\nboundary \&quot;Web Interface\&quot; as UI\ncontrol \&quot;AuthController\&quot; as Auth\ncontrol \&quot;TeacherService\&quot; as TeacherService\ncontrol \&quot;UserService\&quot; as UserService\ndatabase \&quot;Database\&quot; as DB\n\nTeacher -&gt; UI : Open registration page\nUI --&gt; Teacher : Display registration form\n\nTeacher -&gt; UI : Fill in personal information\\nUpload application documents\nUI -&gt; Auth : submitRegistration(data)\n\nAuth -&gt; UserService : validateData(data)\n\nUserService -&gt; DB : Check email existence\n\nalt Email already exists\n\nDB --&gt; UserService : Email found\nUserService --&gt; Auth : Registration refused\nAuth --&gt; UI : Display error message\nUI --&gt; Teacher : Email already exists\n\nelse Email available\n\nDB --&gt; UserService : Email available\n\nUserService -&gt; UserService : Hash password\n\nUserService -&gt; DB : Create user account\n\nUserService -&gt; TeacherService : Create teacher profile\n\nTeacherService -&gt; DB : Save profile\\nStatus = Pending\n\nDB --&gt; TeacherService : Profile saved\n\nTeacherService --&gt; Auth : Registration successful\n\nAuth --&gt; UI : Registration completed\n\nUI --&gt; Teacher : Confirmation message\n\nend\n\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="jTUEYEmQMxQ-B0U2NJcc-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=20;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_0" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-2">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="69.5" y="476" as="sourcePoint" />
+              <mxPoint x="69.5" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_1" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-3">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="448.2857142857144" y="476" as="sourcePoint" />
+              <mxPoint x="448.2857142857144" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_2" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-4">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="617.3071428571429" y="476" as="sourcePoint" />
+              <mxPoint x="617.3071428571429" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_3" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-5">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="782.1500000000001" y="476" as="sourcePoint" />
+              <mxPoint x="782.1500000000001" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_4" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-6">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="933.0642857142858" y="476" as="sourcePoint" />
+              <mxPoint x="933.0642857142858" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="life_5" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-7">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=none;html=1;strokeColor=#181818;strokeWidth=0.5;dashed=1;dashPattern=5 5;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1093.7285714285715" y="476" as="sourcePoint" />
+              <mxPoint x="1093.7285714285715" y="1175.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpframe_6" plantUmlBaseStyle="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-8">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1">
+            <mxGeometry height="472.79999999999995" width="1093.1285714285716" x="40" y="686" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" plantUmlId="grptab_7" plantUmlBaseStyle="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;" plantUmlBaseValue="alt" id="jTUEYEmQMxQ-B0U2NJcc-9">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;" vertex="1">
+            <mxGeometry height="19.7" width="56.24628571428572" x="40" y="686" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Email already exists]" plantUmlId="grpcond_8" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Email already exists]" id="jTUEYEmQMxQ-B0U2NJcc-10">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="126.3757142857143" x="106.24628571428572" y="689" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpelse_9" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.314;exitDx=0;exitDy=0;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-11">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" source="jTUEYEmQMxQ-B0U2NJcc-8" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.314;exitDx=0;exitDy=0;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="40" y="834.5" as="sourcePoint" />
+              <mxPoint x="1133.1285714285716" y="834.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Email available]" plantUmlId="grpelselbl_10" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Email available]" id="jTUEYEmQMxQ-B0U2NJcc-12">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="99.39114285714285" x="45" y="836.5" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Open registration page" plantUmlId="msg_11" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Open registration page" id="jTUEYEmQMxQ-B0U2NJcc-13">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.613" as="geometry">
+              <Array as="points">
+                <mxPoint x="259" y="511" />
+              </Array>
+              <mxPoint x="69.5" y="511" as="sourcePoint" />
+              <mxPoint x="448.2857142857144" y="511" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Display registration form" plantUmlId="msg_12" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Display registration form" id="jTUEYEmQMxQ-B0U2NJcc-14">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.529" as="geometry">
+              <Array as="points">
+                <mxPoint x="259" y="543" />
+              </Array>
+              <mxPoint x="448.2857142857144" y="543" as="sourcePoint" />
+              <mxPoint x="69.5" y="543" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Fill in personal information&#xa;Upload application documents" plantUmlId="msg_13" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Fill in personal information&#xa;Upload application documents" id="jTUEYEmQMxQ-B0U2NJcc-15">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.029" as="geometry">
+              <Array as="points">
+                <mxPoint x="259" y="575" />
+              </Array>
+              <mxPoint x="69.5" y="575" as="sourcePoint" />
+              <mxPoint x="448.2857142857144" y="575" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="submitRegistration(data)" plantUmlId="msg_14" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="submitRegistration(data)" id="jTUEYEmQMxQ-B0U2NJcc-16">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.065" as="geometry">
+              <Array as="points">
+                <mxPoint x="533" y="607" />
+              </Array>
+              <mxPoint x="448.2857142857144" y="607" as="sourcePoint" />
+              <mxPoint x="617.3071428571429" y="607" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="validateData(data)" plantUmlId="msg_15" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="validateData(data)" id="jTUEYEmQMxQ-B0U2NJcc-17">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.617" as="geometry">
+              <Array as="points">
+                <mxPoint x="775" y="639" />
+              </Array>
+              <mxPoint x="617.3071428571429" y="639" as="sourcePoint" />
+              <mxPoint x="933.0642857142858" y="639" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Check email existence" plantUmlId="msg_16" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Check email existence" id="jTUEYEmQMxQ-B0U2NJcc-18">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.068" as="geometry">
+              <Array as="points">
+                <mxPoint x="1013" y="671" />
+              </Array>
+              <mxPoint x="933.0642857142858" y="671" as="sourcePoint" />
+              <mxPoint x="1093.7285714285715" y="671" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Email found" plantUmlId="msg_17" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Email found" id="jTUEYEmQMxQ-B0U2NJcc-19">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.353" as="geometry">
+              <Array as="points">
+                <mxPoint x="1013" y="729.5" />
+              </Array>
+              <mxPoint x="1093.7285714285715" y="729.5" as="sourcePoint" />
+              <mxPoint x="933.0642857142858" y="729.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registration refused" plantUmlId="msg_18" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Registration refused" id="jTUEYEmQMxQ-B0U2NJcc-20">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.518" as="geometry">
+              <Array as="points">
+                <mxPoint x="775" y="761.5" />
+              </Array>
+              <mxPoint x="933.0642857142858" y="761.5" as="sourcePoint" />
+              <mxPoint x="617.3071428571429" y="761.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Display error message" plantUmlId="msg_19" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Display error message" id="jTUEYEmQMxQ-B0U2NJcc-21">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.016" as="geometry">
+              <Array as="points">
+                <mxPoint x="533" y="793.5" />
+              </Array>
+              <mxPoint x="617.3071428571429" y="793.5" as="sourcePoint" />
+              <mxPoint x="448.2857142857144" y="793.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Email already exists" plantUmlId="msg_20" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Email already exists" id="jTUEYEmQMxQ-B0U2NJcc-22">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.589" as="geometry">
+              <Array as="points">
+                <mxPoint x="259" y="825.5" />
+              </Array>
+              <mxPoint x="448.2857142857144" y="825.5" as="sourcePoint" />
+              <mxPoint x="69.5" y="825.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Email available" plantUmlId="msg_21" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Email available" id="jTUEYEmQMxQ-B0U2NJcc-23">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.214" as="geometry">
+              <Array as="points">
+                <mxPoint x="1013" y="874.8" />
+              </Array>
+              <mxPoint x="1093.7285714285715" y="874.8" as="sourcePoint" />
+              <mxPoint x="933.0642857142858" y="874.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="msg_22" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;strokeColor=#181818;strokeWidth=1;" plantUmlBaseValue="" id="jTUEYEmQMxQ-B0U2NJcc-24">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;strokeColor=#181818;strokeWidth=1;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="971.0642857142858" y="906.8" />
+                <mxPoint x="971.0642857142858" y="926.8" />
+              </Array>
+              <mxPoint x="933.0642857142858" y="906.8" as="sourcePoint" />
+              <mxPoint x="936.0642857142858" y="926.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hash password" plantUmlId="msglbl_25" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" plantUmlBaseValue="Hash password" id="jTUEYEmQMxQ-B0U2NJcc-25">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="18" width="97.09285714285714" x="940.0642857142858" y="886.8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Create user account" plantUmlId="msg_26" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Create user account" id="jTUEYEmQMxQ-B0U2NJcc-26">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.181" as="geometry">
+              <Array as="points">
+                <mxPoint x="1013" y="958.8" />
+              </Array>
+              <mxPoint x="933.0642857142858" y="958.8" as="sourcePoint" />
+              <mxPoint x="1093.7285714285715" y="958.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Create teacher profile" plantUmlId="msg_27" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Create teacher profile" id="jTUEYEmQMxQ-B0U2NJcc-27">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.06" as="geometry">
+              <Array as="points">
+                <mxPoint x="858" y="990.8" />
+              </Array>
+              <mxPoint x="933.0642857142858" y="990.8" as="sourcePoint" />
+              <mxPoint x="782.1500000000001" y="990.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Save profile&#xa;Status = Pending" plantUmlId="msg_28" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;" plantUmlBaseValue="Save profile&#xa;Status = Pending" id="jTUEYEmQMxQ-B0U2NJcc-28">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;">
+            <mxGeometry relative="1" x="-0.365" as="geometry">
+              <Array as="points">
+                <mxPoint x="938" y="1022.8" />
+              </Array>
+              <mxPoint x="782.1500000000001" y="1022.8" as="sourcePoint" />
+              <mxPoint x="1093.7285714285715" y="1022.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Profile saved" plantUmlId="msg_29" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Profile saved" id="jTUEYEmQMxQ-B0U2NJcc-29">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.642" as="geometry">
+              <Array as="points">
+                <mxPoint x="938" y="1054.8" />
+              </Array>
+              <mxPoint x="1093.7285714285715" y="1054.8" as="sourcePoint" />
+              <mxPoint x="782.1500000000001" y="1054.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registration successful" plantUmlId="msg_30" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Registration successful" id="jTUEYEmQMxQ-B0U2NJcc-30">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="-0.055" as="geometry">
+              <Array as="points">
+                <mxPoint x="700" y="1086.8" />
+              </Array>
+              <mxPoint x="782.1500000000001" y="1086.8" as="sourcePoint" />
+              <mxPoint x="617.3071428571429" y="1086.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registration completed" plantUmlId="msg_31" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Registration completed" id="jTUEYEmQMxQ-B0U2NJcc-31">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="-0.007" as="geometry">
+              <Array as="points">
+                <mxPoint x="533" y="1118.8" />
+              </Array>
+              <mxPoint x="617.3071428571429" y="1118.8" as="sourcePoint" />
+              <mxPoint x="448.2857142857144" y="1118.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Confirmation message" plantUmlId="msg_32" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;" plantUmlBaseValue="Confirmation message" id="jTUEYEmQMxQ-B0U2NJcc-32">
+          <mxCell edge="1" parent="jTUEYEmQMxQ-B0U2NJcc-1" style="endArrow=classic;endFill=1;endSize=9;html=1;rounded=0;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;">
+            <mxGeometry relative="1" x="0.562" as="geometry">
+              <Array as="points">
+                <mxPoint x="259" y="1150.8" />
+              </Array>
+              <mxPoint x="448.2857142857144" y="1150.8" as="sourcePoint" />
+              <mxPoint x="69.5" y="1150.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Teacher" plantUmlId="p_33" plantUmlBaseStyle="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="Teacher" id="jTUEYEmQMxQ-B0U2NJcc-33">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="38" width="24" x="57.5" y="419" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Interface" plantUmlId="p_35" plantUmlBaseStyle="shape=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="Web Interface" id="jTUEYEmQMxQ-B0U2NJcc-35">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="shape=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="28" width="38" x="429.2857142857144" y="429" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="AuthController" plantUmlId="p_37" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="AuthController" id="jTUEYEmQMxQ-B0U2NJcc-37">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="603.3071428571429" y="429" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="TeacherService" plantUmlId="p_39" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="TeacherService" id="jTUEYEmQMxQ-B0U2NJcc-39">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="768.1500000000001" y="429" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UserService" plantUmlId="p_41" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="UserService" id="jTUEYEmQMxQ-B0U2NJcc-41">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="919.0642857142858" y="429" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Database" plantUmlId="p_43" plantUmlBaseStyle="shape=cylinder3;size=6;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" plantUmlBaseValue="Database" id="jTUEYEmQMxQ-B0U2NJcc-43">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="shape=cylinder3;size=6;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;" vertex="1">
+            <mxGeometry height="34" width="36" x="1075.7285714285715" y="423" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sequence Diagram - Teacher Registration" plantUmlId="title_45" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Sequence Diagram - Teacher Registration" id="jTUEYEmQMxQ-B0U2NJcc-45">
+          <mxCell parent="jTUEYEmQMxQ-B0U2NJcc-1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="24" width="296.09200000000004" x="435.51828571428575" y="380" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

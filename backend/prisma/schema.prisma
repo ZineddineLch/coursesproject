@@ -1,0 +1,370 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  REJECTED
+  SUSPENDED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SessionStatus {
+  SCHEDULED
+  PUBLISHED
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum EnrollmentStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CONFIRMED
+}
+
+enum EnrollmentType {
+  LIVE
+  REPLAY
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentType {
+  LIVE_SESSION
+  REPLAY
+}
+
+enum CancellationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String       @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         UserRole     @default(STUDENT)
+  status       UserStatus   @default(ACTIVE)
+  avatarUrl    String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  teacherProfile TeacherProfile?
+  studentProfile StudentProfile?
+  refreshTokens  RefreshToken[]
+  publications   Publication[]
+
+  @@index([email])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  token     String   @unique
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TeacherProfile {
+  id                String            @id @default(uuid()) @db.Uuid
+  userId            String            @unique @db.Uuid
+  bio               String?
+  documents         Json?             // Array of file metadata { name, path, type }
+  applicationStatus ApplicationStatus @default(PENDING)
+  approvedAt        DateTime?
+  rejectionReason   String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjects             TeacherSubject[]
+  availabilities       Availability[]
+  sessions             Session[]
+  cancellationRequests CancellationRequest[]
+  transactions         Transaction[]
+
+  @@index([userId])
+}
+
+model StudentProfile {
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @unique @db.Uuid
+  levelId             String?  @db.Uuid
+  monthlySessionCount Int      @default(0)
+  lastRewardDate      DateTime?
+  hasActiveReward     Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level             Level?              @relation(fields: [levelId], references: [id], onDelete: SetNull)
+  enrollmentRequests EnrollmentRequest[]
+  payments          Payment[]
+  feedbacks         Feedback[]
+
+  @@index([userId])
+  @@index([levelId])
+}
+
+model Subject {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  teacherSubjects TeacherSubject[]
+  sessions        Session[]
+  pricing         SessionPricing[]
+
+  @@index([name])
+}
+
+model Level {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  studentProfiles      StudentProfile[]
+  teacherSubjectLevels TeacherSubjectLevel[]
+  sessions             Session[]
+  pricing              SessionPricing[]
+
+  @@index([name])
+}
+
+model TeacherSubject {
+  id               String   @id @default(uuid()) @db.Uuid
+  teacherProfileId String   @db.Uuid
+  subjectId        String   @db.Uuid
+  createdAt        DateTime @default(now())
+
+  teacherProfile TeacherProfile        @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+  subject        Subject               @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  levels         TeacherSubjectLevel[]
+
+  @@unique([teacherProfileId, subjectId])
+  @@index([teacherProfileId])
+  @@index([subjectId])
+}
+
+model TeacherSubjectLevel {
+  id               String   @id @default(uuid()) @db.Uuid
+  teacherSubjectId String   @db.Uuid
+  levelId          String   @db.Uuid
+  createdAt        DateTime @default(now())
+
+  teacherSubject TeacherSubject @relation(fields: [teacherSubjectId], references: [id], onDelete: Cascade)
+  level          Level          @relation(fields: [levelId], references: [id], onDelete: Cascade)
+
+  @@unique([teacherSubjectId, levelId])
+  @@index([teacherSubjectId])
+  @@index([levelId])
+}
+
+model Availability {
+  id               String    @id @default(uuid()) @db.Uuid
+  teacherProfileId String    @db.Uuid
+  dayOfWeek        DayOfWeek
+  startTime        String    // Format "HH:MM"
+  endTime          String    // Format "HH:MM"
+  createdAt        DateTime  @default(now())
+
+  teacherProfile TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+
+  @@index([teacherProfileId])
+}
+
+model Session {
+  id               String        @id @default(uuid()) @db.Uuid
+  teacherProfileId String        @db.Uuid
+  subjectId        String        @db.Uuid
+  levelId          String        @db.Uuid
+  scheduledAt      DateTime
+  durationMinutes  Int           @default(60)
+  status           SessionStatus @default(SCHEDULED)
+  meetingLink      String?
+  recordingUrl     String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  teacherProfile       TeacherProfile        @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+  subject              Subject               @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  level                Level                 @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  publication          Publication?
+  enrollmentRequests   EnrollmentRequest[]
+  payments             Payment[]
+  feedbacks            Feedback[]
+  cancellationRequests CancellationRequest[]
+
+  @@index([teacherProfileId])
+  @@index([subjectId])
+  @@index([levelId])
+  @@index([scheduledAt])
+}
+
+model Publication {
+  id            String    @id @default(uuid()) @db.Uuid
+  sessionId     String    @unique @db.Uuid
+  publishedById String    @db.Uuid
+  topic         String
+  description   String
+  livePrice     Decimal   @db.Decimal(10, 2)
+  replayPrice   Decimal   @db.Decimal(10, 2)
+  publishedAt   DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  session     Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  publishedBy User    @relation(fields: [publishedById], references: [id])
+
+  @@index([sessionId])
+}
+
+model EnrollmentRequest {
+  id               String           @id @default(uuid()) @db.Uuid
+  studentProfileId String           @db.Uuid
+  sessionId        String           @db.Uuid
+  status           EnrollmentStatus @default(PENDING)
+  type             EnrollmentType   @default(LIVE)
+  requestedAt      DateTime         @default(now())
+  respondedAt      DateTime?
+
+  studentProfile StudentProfile @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
+  session        Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  payments       Payment[]
+
+  @@unique([studentProfileId, sessionId, type])
+  @@index([studentProfileId])
+  @@index([sessionId])
+}
+
+model Payment {
+  id                  String        @id @default(uuid()) @db.Uuid
+  studentProfileId    String        @db.Uuid
+  sessionId           String        @db.Uuid
+  enrollmentRequestId String        @db.Uuid
+  amount              Decimal       @db.Decimal(10, 2)
+  type                PaymentType
+  status              PaymentStatus @default(PENDING)
+  paidAt              DateTime?
+  createdAt           DateTime      @default(now())
+
+  studentProfile    StudentProfile    @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
+  session           Session           @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  enrollmentRequest EnrollmentRequest @relation(fields: [enrollmentRequestId], references: [id], onDelete: Cascade)
+  transaction       Transaction?
+
+  @@index([studentProfileId])
+  @@index([sessionId])
+  @@index([enrollmentRequestId])
+}
+
+model Transaction {
+  id               String   @id @default(uuid()) @db.Uuid
+  paymentId        String   @unique @db.Uuid
+  teacherProfileId String   @db.Uuid
+  totalAmount      Decimal  @db.Decimal(10, 2)
+  teacherAmount    Decimal  @db.Decimal(10, 2)
+  platformAmount   Decimal  @db.Decimal(10, 2)
+  processedAt      DateTime @default(now())
+
+  payment        Payment        @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  teacherProfile TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+  @@index([teacherProfileId])
+}
+
+model Feedback {
+  id               String   @id @default(uuid()) @db.Uuid
+  studentProfileId String   @db.Uuid
+  sessionId        String   @db.Uuid
+  comment          String
+  rating           Int      @default(5) // Rating out of 5
+  submittedAt      DateTime @default(now())
+
+  studentProfile StudentProfile @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
+  session        Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([studentProfileId])
+  @@index([sessionId])
+}
+
+model CancellationRequest {
+  id               String             @id @default(uuid()) @db.Uuid
+  sessionId        String             @db.Uuid
+  teacherProfileId String             @db.Uuid
+  reason           String
+  status           CancellationStatus @default(PENDING)
+  requestedAt      DateTime           @default(now())
+  respondedAt      DateTime?
+
+  session        Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  teacherProfile TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([teacherProfileId])
+}
+
+model SessionPricing {
+  id            String   @id @default(uuid()) @db.Uuid
+  subjectId     String   @db.Uuid
+  levelId       String   @db.Uuid
+  livePrice     Decimal  @db.Decimal(10, 2)
+  replayPrice   Decimal  @db.Decimal(10, 2)
+  effectiveFrom DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  level   Level   @relation(fields: [levelId], references: [id], onDelete: Cascade)
+
+  @@unique([subjectId, levelId])
+  @@index([subjectId])
+  @@index([levelId])
+}
